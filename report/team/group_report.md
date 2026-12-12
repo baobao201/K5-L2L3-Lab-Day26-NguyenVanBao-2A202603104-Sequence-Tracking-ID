@@ -13,32 +13,28 @@
 
 ## 2. Quy trình phối hợp và hiệu chỉnh
 
-*(Bản cập nhật sau lần ghép Phase 1 đầu tiên; phần chốt cuối sẽ bổ sung thêm sau khi STT 2 cập nhật đầy đủ `QUYET_DINH.md` và cả nhóm hoàn tất vòng sửa kiểm chéo.)*
+Nhóm 4 người chia chuỗi 25 frame thành 4 khúc gối nhau 1 frame (`0–4`, `4–9`, `9–15`, `15–24`). Mỗi thành viên giữ nguyên bản gốc trước kiểm chéo tại `nop_bai/p1/goc/1..4.json` và `nop_bai/p2/goc/1..4.json` để phục vụ chấm điểm cá nhân.
 
-Nhóm mình có 4 người nên chia chuỗi 25 frame thành 4 khúc gối nhau 1 frame (`0–4`, `4–9`, `9–15`, `15–24`). Mỗi bạn sau khi gán xong bản đầu tiên đều giữ nguyên một bản gốc trong `nop_bai/p1/goc/1..4.json` trước khi sửa theo kiểm chéo.
-
-Sau khi chạy ghép thử lần đầu bằng `tools/ghep.py`, nhóm rút ra 4 điểm cần thống nhất rõ với nhau trong `QUYET_DINH.md` để giảm lệch giữa các khúc:
-1. Chỉ gán những vật nhìn thấy được trên ảnh camera 2D (`x > 0`), bỏ các cụm người đi bộ ở phía sau lưng xe (`x < 0`).
-2. Giữ chặt ngưỡng khoảng cách tối đa `40 m`: chiếc xe buýt trắng-đỏ và mấy bóng người đi bộ phía xa vượt quá `40 m` thì dừng gán.
-3. Thống nhất chung một nhãn (`Van` hoặc `Truck`) cho chiếc xe buýt cỡ vừa chạy giữa đường ở vùng `(25..39, 0.3)` vì bộ nhãn của bài không có lớp `Bus`.
-4. Căn kích thước `Pedestrian` gần mức tham khảo (`0.6 × 0.6 × 1.75 m`) và thống nhất hướng đi dọc vỉa hè tại 3 frame gối `4`, `9`, `15` để không bị báo lệch quá 15% hay quá 15°.
+Sau vòng hiệu chỉnh và kiểm chéo Phase 1, STT 2 đã tổng hợp đầy đủ **8 quy ước thống nhất** trong [QUYET_DINH.md](../../QUYET_DINH.md), tập trung vào các điểm chính:
+1. Chỉ gán vật nhìn thấy trong ảnh camera 2D (`x > 0`), xóa 5 cụm `Pedestrian` sau lưng xe (`gid` giữ chỗ `1–4, 19`).
+2. Đo ngưỡng `40 m` theo vị trí xe ghi hình tại từng frame trong hệ tọa độ cố định (và đủ `≥ 10 điểm LiDAR` trên thân), nhờ đó bỏ đúng `Van` vượt `40 m` ở F0–1 và giữ lại đúng xe đỏ-trắng (`gid=14`) cùng hai người đi bộ xa (`gid=25, 26`) ở khúc 15–24.
+3. Thống nhất lớp `Van` cho xe đỏ-trắng (`gid=14`) và xe xanh ngược chiều (`gid=15`), `Cyclist` cho người đang đạp xe (`gid=13`), bỏ qua xe đạp dựng không người.
+4. Căn kích thước `Pedestrian` gần mức tham khảo (`0.6 × 0.6 × 1.75 m`), xác định hướng mũi theo chiều di chuyển; ở Phase 2 giữ thống nhất dãy `gid 1–27` theo `SO_ID.csv` và chỉ bật cờ `Occluded (Q)` cho các frame bị che hoàn toàn (như `gid=10` ở F9 và `gid=20` ở F17–20).
 
 ## 3. Số liệu bất đồng trước và sau xử lý
 
-Lần ghép Phase 1 đầu tiên bằng `tools/ghep.py` cho ra 342 khối ghép và 67 dòng cần xem trong `khac_biet_p1.csv` (trong đó cặp `1-2` có 25 dòng, cặp `2-3` có 30 dòng, cặp `3-4` có 12 dòng). Số liệu sau khi nhóm sửa xong Phase 1 và phần Phase 2 sẽ được điền tiếp ngay khi có kết quả chạy thật.
+Ở Phase 1, lần ghép đầu tiên của 4 bản gốc bằng `tools/ghep.py` cho ra 342 khối ghép và 67 dòng bất đồng trong `khac_biet_p1.csv` (`1-2`: 25, `2-3`: 30, `3-4`: 12). Sau khi STT 1 sửa xong `p1/1.json` (xóa 5 vật sau xe, chuyển sang `Shape`, chỉnh kích thước và lớp `Cyclist`) và STT 3 bổ sung 2 hộp ở F14–15, bản chốt commit `Phase 1` (`nop_bai/p1/nhom.json`) có **317 khối ghép** và giảm còn **63 dòng** (`1-2`: 20, `2-3`: 30, `3-4`: 13). Ở Phase 2, hiện STT 1, STT 3 và STT 4 đã nộp đủ `p2/{1,3,4}.json` (riêng cặp `3-4` tại frame gối 15 đã khớp 12/12 vật và 12/12 `gid`, 0 lỗi thiếu/trùng/sai `gid`); số liệu ghép cuối `khac_biet_p2.csv` sẽ chốt ngay sau khi STT 2 nộp `p2/2.json` và STT 1 chạy `tools/ghep.py --track`.
 
 | Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
 |---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | 67 | Chờ sau vòng sửa Phase 1 | Chỉ 1 người gán (34 dòng) và lệch kích thước quá 15% (24 dòng) |
-| Phase 2 (`khac_biet_p2.csv`) | Chờ Phase 2 | Chờ Phase 2 | Chờ Phase 2 |
+| Phase 1 (`khac_biet_p1.csv`) | 67 | 63 (tại mốc chốt `Phase 1`) | Chỉ 1 người gán (34–35 dòng) và lệch kích thước quá 15% (24 dòng) |
+| Phase 2 (`khac_biet_p2.csv`) | Chờ `p2/2.json` để ghép đủ 4 tệp (cặp 3–4 đã 0 lỗi `gid`, còn 12 dòng kích thước/hướng) | Chờ ghép `nop_bai/p2/nhom.json` | Lệch kích thước/hướng tại chỗ nối (chờ chốt sau khi đủ 4 tệp) |
 
 ## 4. Ba ca khó nhất
 
-*(Tổng hợp từ lần rà QC Phase 1; sẽ bổ sung thêm `gid` và phương án chốt cuối của nhóm ở bước nộp cuối.)*
-
-1. **Xe buýt trắng-đỏ chạy giữa đường (frame 0–16, ở frame 15 nằm quanh tọa độ `(38.3..39.1, 0.3)`):** Vì đề bài chỉ có `Car`, `Van`, `Truck` mà không có `Bus`, nên giữa các bạn bị lệch nhau cả nhãn (`Car` ở STT 2 vs `Van` ở STT 1, 3, 4) lẫn chiều dài hộp (`5.80 m`, `7.66 m`, `8.55 m`). Ngoài ra xe này tiến sát mốc `40 m` đúng khúc chuyển giao frame 16–17 nên cần thống nhất rõ frame nào dừng gán.
-2. **Người đi bộ phía sau lưng xe (`x < 0`) và người ở quá xa (`> 40 m`) trong frame 0–15:** STT 1 và STT 2 có gán thêm các cụm điểm LiDAR phía sau xe dù không hiện trên ảnh 2D, còn STT 3 và STT 4 thì bỏ theo vùng nhìn camera. Riêng ở đoạn frame 9–15, STT 3 còn gán một số bóng người ở khoảng `46–51 m` vượt ngưỡng `40 m`.
-3. **Xe con màu đen đỗ khuất phía sau chiếc Mercedes đen bên lề trái (frame 15–24, tọa độ `(31.5, 6.8)`):** Ở frame 15–16 xe chỉ lộ phần đầu (`occlusion = 2`), sang frame 17–20 bị che khuất hẳn rồi tới frame 21–24 mới lộ ra lại. Khi vẽ ở Phase 1 phải giữ nguyên kích thước thật thay vì thu nhỏ hộp theo phần đầu lộ ra, và sang Phase 2 cần nối chung một Track kèm bật `Occluded (Q)` ở các frame bị che.
+1. **Xe buýt đỏ-trắng chạy giữa đường (`gid=14`, frame 0–24):** Vì đề bài không có lớp `Bus` nên ban đầu bị lệch nhãn (`Car` ở STT 2 vs `Van` ở STT 1, 3, 4) và lệch chiều dài (`5.80 m` vs `7.66 m` vs `8.55 m`). Ngoài ra do hệ tọa độ LiDAR cố định nên ban đầu STT 4 tưởng xe vượt 40 m từ frame 17; sau khi đối chiếu vị trí xe ghi hình (`x ≈ 13,8–19,8 m`), khoảng cách thực chỉ còn `23–25 m` tới mặt sau nên nhóm chốt nhãn `Van` trong `QUYET_DINH.md` mục 3 và STT 4 bổ sung đủ đến frame 24 ở Phase 2.
+2. **Nhóm `Pedestrian` phía sau lưng xe (`x < 0`) và hai người đi xa bên phải (`gid=25, 26`, frame 14–24):** STT 1 và STT 2 ban đầu gán 5 cụm phía sau xe không hiện trên ảnh 2D (đã chốt bỏ ở `QUYET_DINH.md` mục 1 và STT 1 đã xóa sạch ở `p1/1.json`, `p2/1.json`). Ngược lại, hai người ở `(50,1; -6,1)` và `(50,3; -6,8)` tính theo vị trí xe ghi hình ở frame 15 chỉ cách `~38,4–38,7 m` nên đã được bổ sung xuyên suốt đến frame 24.
+3. **Xe con màu đen đỗ khuất phía sau chiếc Mercedes bên lề trái (`gid=20`, frame 4–24) và người đi bộ bị che ở frame 9 (`gid=10`):** Ở frame 15–16 xe `gid=20` chỉ lộ phần đầu (`occlusion = 2`), sang frame 17–20 bị che khuất hẳn rồi tới frame 21–24 mới lộ ra lại; tương tự `gid=10` chỉ còn 3 điểm ở frame 9. Theo `QUYET_DINH.md` mục 7, ở Phase 2 cả hai đều được nối chung một Track, giữ nguyên `gid` và bật cờ `Occluded (Q)` cho đúng các frame bị che hẳn để không bị đứt ID.
 
 ## 5. Tổng hợp đóng góp
 
@@ -50,5 +46,5 @@ Chi tiết đóng góp của từng thành viên nằm trong [TEAM.md](../../TEA
 
 ## 6. Nếu làm lại (đề xuất bổ sung guideline)
 
-- Ngay lúc hiệu chỉnh frame 0 và frame 12, nhóm nên chốt trước cách gán các loại xe nằm giữa ranh giới các lớp (như xe buýt nhỏ/trung) và ghi ngay vào `QUYET_DINH.md` để 4 người đỡ bị lệch nhãn từ đầu.
-- Trước khi xuất `annotations.json` đẩy lên repo, mỗi bạn nên tự rà nhanh 3 việc: đảm bảo mọi vật đều thấy trên ảnh 2D (`x > 0`), kiểm tra khoảng cách `≤ 40 m` và tua lại khúc của mình xem có hộp nào bị quay ngược đầu ở frame cuối không.
+- Nên ghi chú sớm ngay đầu buổi rằng tọa độ đám mây điểm nằm trong hệ cố định (xe ghi hình di chuyển theo trục `+X`), để khi kiểm tra ngưỡng `40 m` mọi người đo từ vị trí xe tại frame đang xem thay vì đo từ gốc tọa độ frame 0.
+- Ngay lúc hiệu chỉnh frame 0 và frame 12, nhóm nên chốt trước cách đặt lớp cho các xe nằm giữa ranh giới nhãn (như xe buýt nhỏ/trung `gid=14`) và kiểm tra nhanh vùng nhìn ảnh 2D (`x > 0`), cờ `Occluded (Q)` cùng hướng mũi khối trước khi xuất tệp.
