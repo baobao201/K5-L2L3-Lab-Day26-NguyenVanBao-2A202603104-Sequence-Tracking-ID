@@ -1,1 +1,28 @@
 gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Pedestrian,Sau xe bên phải F0 (-6.51 / -4.66) ngoài ảnh cần QC,0,9,3
+2,Pedestrian,Sau xe bên phải F0 (-6.57 / -5.47) ngoài ảnh cần QC,0,9,3
+3,Pedestrian,Sau xe bên phải F0 (-17.04 / -4.95) ngoài ảnh cần QC,0,9,3
+4,Pedestrian,Sau xe bên phải F0 (-17.15 / -4.22) ngoài ảnh cần QC,0,9,3
+5,Pedestrian,Áo trắng gần lòng đường nhất trong nhóm năm người bên phải,0,12,3
+6,Pedestrian,Áo tối thứ hai trong nhóm năm người ở mép phải F9 (14.78 / -6.03),0,9,3
+7,Pedestrian,Người giữa nhóm năm bên phải F0 (11.83 / -6.86),0,9,3
+8,Pedestrian,Thứ tư từ lòng đường trong nhóm năm bên phải F0 (11.87 / -7.53),0,9,3
+9,Pedestrian,Xa lòng đường nhất trong nhóm năm bên phải F0 (11.39 / -8.25),0,9,3
+10,Pedestrian,Áo sáng đi riêng bên phải xa hơn nhóm năm và bị che ở F9,0,15,3
+11,Car,Hatchback sẫm đỗ gần nhất bên trái F9 (15.95 / 6.08),0,13,3
+12,Car,Mercedes đỗ bên trái hướng về camera F15 (23.76 / 6.39),0,19,3
+13,Cyclist,Người ngồi trên xe đạp đi ngược chiều phía trái F9 (20.18 / 4.07),0,13,3
+14,Van,Xe đỏ trắng phía trước đi cùng chiều có quảng cáo ở đuôi,0,16,3
+15,Van,Xe xanh đi ngược chiều giữa xe đỏ trắng và dãy xe đỗ,0,22,3
+16,Pedestrian,Áo xanh đậm sát lòng đường trong nhóm ba bên phải,0,24,3
+17,Pedestrian,Áo đen quần kẻ ở giữa nhóm ba bên phải,0,24,3
+18,Pedestrian,Áo kẻ xa lòng đường nhất trong nhóm ba bên phải,0,24,3
+19,Pedestrian,Sau xe bên trái F0 (-11.17 / 20.17) ngoài ảnh cần QC,0,9,3
+20,Car,Xe sẫm thấp sau Mercedes bên trái F15 (31.83 / 6.63),4,24,3
+21,Pedestrian,Người phía nhà trong cặp đi cùng chiều trên vỉa hè trái,4,18,3
+22,Pedestrian,Người phía lòng đường trong cặp đi cùng chiều trên vỉa hè trái,4,18,3
+23,Pedestrian,Người xa bên trái gần lòng đường hơn F9 (45.33 / 8.69),9,12,3
+24,Pedestrian,Người xa bên trái phía nhà F10 (46.24 / 9.38),10,13,3
+25,Pedestrian,Người xa bên phải phía lòng đường F15 (50.10 / -6.08),14,15,3
+26,Pedestrian,Người xa bên phải phía hàng rào F15 (50.31 / -6.78),14,15,3
+27,Car,Xe nhỏ đỗ bên trái sau xe số 20 F18 (39.01 / 6.49),18,24,3

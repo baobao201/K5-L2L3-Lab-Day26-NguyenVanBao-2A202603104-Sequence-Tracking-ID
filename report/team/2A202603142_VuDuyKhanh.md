@@ -1,64 +1,86 @@
-# Báo cáo cá nhân — VuDuyKhanh-2A202603142
+# Báo cáo cá nhân — Vũ Duy Khanh · 2A202603142
 
-## 1. Thông tin thành viên
+## 1. Thành viên và phạm vi
 
-- **Họ tên:** Vũ Duy Khanh
-- **MSSV:** `2A202603142`
-- **GitHub / Email:** `@o0DzeroK0o` (`o0DzeroK0o@users.noreply.github.com`)
-- **STT trong nhóm (khớp `<số>.json`):** `3` (`3.json`)
-- **Khúc phụ trách (frame):** `9–15` (frame gối đầu vào: frame `9` với STT 2; frame gối đầu ra: frame `15` với STT 4)
-- **Vai trò trong nhóm:** Giữ sổ ID (`SO_ID.csv`)
+| Thành viên | GitHub | STT | Khúc phụ trách | Kiểm chéo | Vai trò |
+| --- | --- | ---: | --- | --- | --- |
+| Vũ Duy Khanh | @o0DzeroK0o | 3 | 9–15 | Nguyễn Tuấn Điệp, 15–24 | Giữ [sổ ID](../../SO_ID.csv) |
 
-## 2. Phần việc phụ trách
+Email Git dùng cho bài nộp là `o0DzeroK0o@users.noreply.github.com`. Frame 9 gối với Hồ Trung Kiên và frame 15 gối với Nguyễn Tuấn Điệp.
 
-- Giữ và quản lý `SO_ID.csv`: ghi nhận đầy đủ `gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap` cho toàn bộ vật xuyên suốt 25 frame, bảo đảm `gid` là số nguyên dương liên tiếp, không trùng, không sai lớp và khớp 100% với `nop_bai/p2/nhom.json`.
-- Gán cuboid (Phase 1) và gộp Track + điền `gid` (Phase 2) cho khúc frame `9–15`.
-- Kiểm chéo khúc của STT 4 (Nguyễn Tuấn Điệp, frame `15–24`) và phối hợp xử lý bất đồng tại hai frame gối `9` (với STT 2) và `15` (với STT 4).
-- Ở Phase 2: nhận `gid` tại frame `9` từ STT 2, cấp `gid` mới liên tiếp cho vật mới xuất hiện trong frame `10–15`, bàn giao danh sách `gid` frame `15` cho STT 4.
+## 2. Kết quả trong khúc 9–15
 
-## 3. Cuboid Phase 1 và phản hồi QC
-
-Bản gốc từ **Backup Task** của CVAT có 110 Shape, gồm 16 Shape hiệu chỉnh ở frame 0 và 94 Shape trong khúc 9–15. Khanh đã xác nhận Coach cho phép AI pre-label bài này. Các nhãn giữ `source = auto` và để trống `gid`.
-
-| Frame | 9 (gối Kiên) | 10 | 11 | 12 | 13 | 14 | 15 (gối Điệp) | Tổng trong khúc |
+| Bản | 9 | 10 | 11 | 12 | 13 | 14 | 15 | Tổng |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bản gốc | 14 | 15 | 15 | 15 | 13 | 11 | 11 | 94 |
-| Sau QC của Khanh | 14 | 15 | 15 | 15 | 13 | 12 | 12 | 96 |
+| [P1 gốc](../../nop_bai/p1/goc/3.json) | 14 | 15 | 15 | 15 | 13 | 11 | 11 | 94 |
+| [P1 sau QC](../../nop_bai/p1/3.json) | 14 | 15 | 15 | 15 | 13 | 12 | 12 | 96 |
+| [P2 gốc](../../nop_bai/p2/goc/3.json) và [P2 nộp](../../nop_bai/p2/3.json) | 15 | 15 | 15 | 15 | 13 | 12 | 12 | 97 |
 
-Bản sau QC gồm 19 Car, 14 Van, 58 Pedestrian và 5 Cyclist trong khúc. Người ngồi trên xe đạp có một hộp chung với xe ở frame 9–13. Xe đạp dựng cạnh cây bên phải để ngoài danh sách.
+P2 có **18 vật mang 18 `gid`**, gồm 17 Track và một Shape đơn ở frame 9. Có 19 lượt Car, 14 Van, 59 Pedestrian và 5 Cyclist. P2 giữ nguyên tọa độ và kích thước của 96 hộp đã kiểm ở P1. Sau khi loại các điểm trong lớp dày 0,18 m sát đáy để giảm nhiễu từ mặt đất, mỗi hộp còn ít nhất 10 điểm LiDAR. Lượt tăng thêm ở P2 là vị trí ước lượng của người bị che mang ID 10.
 
-**Frame 14–15.** Trên vỉa hè phải, phía sau nhóm ba người gần camera, hai người đi cạnh nhau và tạo hai cụm điểm riêng. Đã thêm người thứ hai tại `(50,76; −7,03)` ở frame 14 và `(50,31; −6,78)` ở frame 15. Hộp có lần lượt 17 và 19 điểm cao hơn đáy ít nhất 0,18 m. Khoảng cách tâm ước lượng là 39,8 m và 38,7 m. Giữ `uncertain = có` vì ít điểm và frame 14 sát ngưỡng.
+**Nguồn dữ liệu.** Dùng ảnh và LiDAR trong `cvat/d26_nhom_backup.zip` cùng bốn bản P1 ở commit [bc5a430](https://github.com/baobao201/K5-L2L3-Lab-Day26-NguyenVanBao-2A202603104-Sequence-Tracking-ID/commit/bc5a430e5b1af1ac7b9e0e9351eddd3698ffda6d). Khanh xác nhận Coach cho phép AI pre-label. Phần STT 3 có AI hỗ trợ gán nhãn, nối Track, đối chiếu ID và soạn báo cáo. Các Track được dựng bằng Python, nhập lại vào CVAT cục bộ 2.83.0 và giữ `source = auto`.
 
-**Mười lượt Pedestrian bị nêu là quá 40 m.** Bộ dữ liệu dùng hệ tọa độ cố định. Mình ước lượng vị trí xe từng frame bằng cách khớp các cụm điểm phản hồi cố định trên thân xe với frame 0, rồi tính khoảng cách 3D từ gốc LiDAR ước lượng đến tâm hộp. Trong frame 9–15, phép khớp dùng 4–5 cụm, sai lệch lớn nhất giữa các tâm cụm sau khớp khoảng 0,10 m. Đây là sai lệch khớp mốc, chưa bao gồm sai số đặt tâm hộp và độ lệch giữa LiDAR với camera. Mười lượt trong bản gốc cách xe 36,7–39,5 m và có 10–22 điểm trong phần thân hộp. Giữ cả mười. Riêng người tại `(50,10; −6,08)` ở frame 15 cách xe khoảng 38,4 m.
+## 3. Hiệu chỉnh, kiểm chéo và sửa lỗi
 
-**Frame 9, bàn giao cho Kiên.** Hộp Cyclist của Kiên tại `(29,88; 4,11)` chứa 35 điểm thân khi đặt lên PCD frame 0 và 0 điểm trên PCD frame 9. Trên ảnh frame 9, người đi xe đạp đã tới gần xe ghi hình. Hộp của Khanh tại `(20,18; 4,07)` chứa 188 điểm thân. Hộp Car của Kiên tại `(41,06; 3,24)` cũng cho 77 điểm thân trên frame 0 và 0 trên frame 9. Kiên cần đối chiếu trình tự xuất khúc 4–9 trước khi bàn giao ID.
+**Frame 0 và 12.** Frame 0 có 16 Shape, gồm 3 Car, 1 Van, 11 Pedestrian và 1 Cyclist. Frame 12 có 15 Shape, gồm 3 Car, 2 Van, 9 Pedestrian và 1 Cyclist. Hai bản P1 giữ cả frame 0 để đối chiếu, nên tổng số Shape trong tệp lần lượt là 110 và 112. Công cụ ghép chỉ lấy phần được phân công. Người đang đạp xe và xe dùng chung một hộp. Xe đạp dựng cạnh cây bên phải được bỏ qua.
 
-**Frame 15, bàn giao cho Điệp.** Hướng ba người đi bộ trong bản Khanh là khoảng 177,6°. Từ frame 9 đến 13, tâm trung bình của nhóm dịch từ `(33,20; −4,59)` đến `(31,95; −4,49)`, tương ứng khoảng 175°. Mình giữ hướng này. Xe sẫm sau Mercedes rộng 1,78 m trong bản Khanh. Bản Điệp đo được 1,84 m ở frame 24 khi xe lộ rõ hơn. Với xe đỏ-trắng, ảnh cho thấy phần đuôi, LiDAR tập trung trên mặt sau. Khanh giữ `Van`, chiều dài ước lượng 5,80 m và `uncertain = có` để Kiên ghi nhận khi nhóm chốt lớp và kích thước. Các lệch kích thước người đi bộ còn mở để đối chiếu theo từng người.
+**Phản hồi về ngưỡng 40 m.** Tọa độ đám mây điểm nằm trong hệ cố định. Để ước lượng vị trí xe ghi hình từng frame, mình khớp 4–5 cụm điểm trên thân xe với frame 0. Sai lệch tâm mốc lớn nhất khoảng 0,10 m, chưa tính sai số đặt tâm hộp. Mười lượt Pedestrian bị nghi quá xa trong bản gốc cách xe ước tính 36,7–39,5 m, có 10–22 điểm phía trên đáy ít nhất 0,18 m. Mình giữ cả mười.
 
-## 4. Kiểm chéo khúc Điệp và kiểm chứng
+**Sửa frame 14–15.** Hai cụm người đi cạnh nhau ở xa bên phải tách rõ. Mình bổ sung người thứ hai tại (50,76 / −7,03) và (50,31 / −6,78). Hai hộp có 17 và 19 điểm thân, cách xe khoảng 39,8 m và 38,7 m. Cả hai giữ `uncertain = có`. Sau khi mở lại task 58 và xuất Backup Task, 112/112 Shape khớp bản sau QC khi bỏ qua thứ tự lưu.
 
-Đã đối chiếu ảnh camera và PCD **cả 10 frame 15–24** với 11 Track trong bản Điệp. Dùng `tools/ghep.py` để tính các cuboid đang hiện, kể cả nội suy và cờ `outside`. Theo thứ tự frame, số hộp là **10, 9, 7, 8, 6, 5, 6, 6, 5, 5**, tổng 67. Cả 67 hộp đều chứa ít nhất 32 điểm khi bỏ lớp sát đáy 0,18 m. Số đếm thể hiện điểm nằm trong hộp và có thể bao gồm nền hoặc vật che. Mình kiểm thêm ảnh để phân biệt các trường hợp đó. Các ca thiếu vật, nghi thấp đáy, lệch hướng, kích thước và thuộc tính đã ghi ở các dòng **3 → 4** trong [biên bản kiểm chéo](../../KIEM_CHEO.md).
+**Kiểm chéo Điệp.** Mình rà ảnh và PCD cả 10 frame 15–24, gồm 11 Track với lần lượt 10, 9, 7, 8, 6, 5, 6, 6, 5, 5 hộp hiện diện. Sáu dòng **3 → 4** trong [biên bản](../../KIEM_CHEO.md) ghi cụ thể xe đỏ-trắng bị cắt sớm, hai người đi xa, người ở mép phải, xe sẫm bị che, hướng và cao độ nhóm ba người, cùng định dạng Track trong P1. Các nhận xét này còn mở trong bản Điệp ở mốc trên.
 
-Chạy `tools/ghep.py` trên bốn bản gốc cho 342 khối và 67 dòng bất đồng (25 / 30 / 12 tại frame 4 / 9 / 15). Thay bằng bốn bản nộp sau khi Khanh bổ sung hai hộp cho 344 khối và 68 dòng (25 / 30 / 13). Dòng tăng ở frame 15 là người đi bộ thứ hai đang thiếu ở bản Điệp. Đã đọc lại cả JSON và `annotations.json` trong ZIP ghép để đối chiếu kết quả. Đây là lần ghép kiểm tra của Khanh; Bảo phụ trách mốc chốt của nhóm.
+**Đối chiếu bằng `tools/ghep.py`.** Bốn bản P1 gốc cho 342 hộp và 67 dòng bất đồng ở ba frame gối 4, 9, 15 (25 / 30 / 12). Sau khi thêm hai hộp, kết quả là 344 hộp và 68 dòng (25 / 30 / 13). Dòng tăng ở frame 15 thuộc người thứ hai còn thiếu ở bản Điệp. JSON ghép khớp nội dung trong ZIP ghép.
 
-- [Bản CVAT gốc trước QC](../../nop_bai/p1/goc/3.json) đã được mở lại job và đối chiếu 110 Shape ở lần xuất đầu.
-- [Bản cá nhân sau QC](../../nop_bai/p1/3.json) có 112 Shape tính cả frame hiệu chỉnh. Hai Shape mới đã được kiểm trên ảnh, PCD và bản ghép. Chưa xác minh hai Shape mới bằng một lần mở lại job và Backup Task sau sửa.
+## 4. Tracking và bàn giao ID
 
-## 5. Chuẩn bị nối Track và bàn giao ID
+### Cách lập sổ
 
-Bảng dưới giúp đối chiếu 12 vật có mặt ở frame 15 trên bản Khanh. Tọa độ là tâm `(x; y)` theo mét, làm tròn một chữ số. Kiên có thể dùng cột frame 9 để đối chiếu sau khi sửa khúc gối.
+Khi lập sổ, cả bốn tệp P1 đều trống `gid`. Repo chưa có bảng bàn giao hoặc tệp P2 của STT 1, 2, 4. STT 3 khởi tạo dãy **1–27** từ các vật có trong bài nộp và ghi `nguoi_cap = 3` để phân biệt người cấp số với người gán hộp. Đây là dãy tham chiếu do Khanh lập, chưa có xác nhận độc lập từ các thành viên khác.
 
-| Vật | Tâm frame 9 trong bản Khanh | Tâm frame 15 |
-| --- | --- | --- |
-| Car Mercedes bên trái | (23,9; 6,2) | (23,8; 6,4) |
-| Car sẫm sau Mercedes | (32,0; 6,4) | (31,8; 6,6) |
-| Van đỏ-trắng phía trước | (32,9; 0,3) | (38,3; 0,3) |
-| Van xanh chạy ngược chiều | (33,3; 3,5) | (27,4; 3,6) |
-| Hai người trên vỉa hè trái, từ phía nhà ra lòng đường | (23,1; 8,6) / (23,2; 8,0) | (24,5; 8,8) / (24,5; 8,4) |
-| Ba người đi ngược chiều trên vỉa hè phải, từ xa lòng đường vào gần lòng đường | (33,2; −5,4) / (33,3; −4,6) / (33,0; −3,8) | (31,1; −5,0) / (31,2; −4,3) / (30,9; −3,5) |
-| Người mặc sáng màu sát mép phải | Thấy trong bản Khanh từ frame 10 | (23,4; −8,9) |
-| Hai người đi cạnh nhau ở xa trên vỉa hè phải | Đủ điều kiện trong bản Khanh từ frame 14 | (50,1; −6,1) / (50,3; −6,8) |
+- **1–19** theo thứ tự Track của STT 1 trong tệp P1, đếm từ 1. **20–22** là xe sẫm và cặp người bên trái ở frame 4 của STT 2. Sổ dùng Cyclist cho ID 13 và Van cho 14, 15 xuyên suốt vì ba vật này có lớp khác nhau giữa các tệp.
+- **23** bắt đầu ở frame 9, **24** ở frame 10, **25–26** ở frame 14. **27** dành cho Car xuất hiện ở (39,01 / 6,49) tại frame 18 của Điệp.
+- Mỗi dòng ghi frame đầu và cuối có hộp trong các khúc cá nhân, tính cả hai phía frame gối. Mình chạy thử hàm `ghep` trong `tools/ghep.py` với `track=True`, dùng P2 của Khanh và bản ánh xạ ID trong bộ nhớ cho ba khúc P1 còn lại. Kết quả có 27 Track. Do công cụ ưu tiên người trước, ID 20–22 bắt đầu ở 5 thay vì 4 trong bản thử, ID 23 bắt đầu ở 10 thay vì 9. Cần đối chiếu bốn mốc này với bản ghép P2 chính thức khi có đủ tệp.
+- ID **1–4 và 19** giữ chỗ cho năm nhãn sau xe đang có trong P1 và đã được QC đánh dấu ngoài ảnh. Ở frame 7–9, các hộp của STT 2 lặp tọa độ, nên frame cuối của nhóm ID 7–9 cũng cần kiểm tra lại. Sổ phản ánh các tệp hiện có, chưa xác nhận các hộp này đạt điều kiện camera.
 
-Tại lần kiểm tra này, repo có đủ bốn bản gốc P1. Mốc Phase 1 của Bảo, bản ghép chính thức và các `gid` frame 9 của Kiên còn thiếu. Sau khi Bảo chốt, Khanh có thể gộp Track trong P2. Khi Kiên bàn giao ID, Khanh mới cấp ID cho vật mới, điền [sổ ID](../../SO_ID.csv) và chuyển bảng frame 15 kèm số lớn nhất cho Điệp. Đối chiếu sổ lần cuối cần bản ghép P2 cùng các ID mới và frame cuối từ Điệp.
+### Hai frame gối
 
-**Bài học sau QC.** Với chuỗi PCD đã chuyển sang hệ cố định, dùng vị trí xe theo từng frame làm thay đổi quyết định ở ngưỡng 40 m. Ảnh liên tiếp giúp tách hai người đi cạnh nhau mà một hộp đơn dễ che mất ở frame xa.
+Tâm hộp ghi theo cặp (x / y), đơn vị mét. Dấu — nghĩa là vật không có hộp trong frame đó ở bản STT 3.
+
+| gid | Vật | Frame 9 | Frame 15 |
+| ---: | --- | --- | --- |
+| 5 | Áo trắng đi sát đường | (15,04 / −5,18) | — |
+| 6 | Áo tối ở mép phải | (14,78 / −6,03) | — |
+| 10 | Áo sáng đi riêng | (22,08 / −9,11) | (23,39 / −8,87) |
+| 11 | Hatchback gần nhất | (15,95 / 6,08) | — |
+| 12 | Mercedes bên trái | (23,95 / 6,17) | (23,76 / 6,39) |
+| 13 | Người đang đạp xe | (20,18 / 4,07) | — |
+| 14 | Van đỏ-trắng | (32,85 / 0,26) | (38,31 / 0,27) |
+| 15 | Van xanh ngược chiều | (33,26 / 3,50) | (27,43 / 3,63) |
+| 16 | Nhóm ba, phía đường | (33,04 / −3,77) | (30,85 / −3,52) |
+| 17 | Nhóm ba, ở giữa | (33,33 / −4,64) | (31,17 / −4,31) |
+| 18 | Nhóm ba, phía ngoài | (33,23 / −5,36) | (31,12 / −4,96) |
+| 20 | Car sẫm sau Mercedes | (32,05 / 6,38) | (31,83 / 6,63) |
+| 21 | Cặp bên trái, phía nhà | (23,15 / 8,56) | (24,52 / 8,79) |
+| 22 | Cặp bên trái, phía đường | (23,19 / 7,97) | (24,50 / 8,41) |
+| 23 | Người xa bên trái, phía đường | (45,33 / 8,69) | — |
+| 24 | Người xa bên trái, phía nhà | — | — |
+| 25 | Cặp xa bên phải, phía đường | — | (50,10 / −6,08) |
+| 26 | Cặp xa bên phải, phía hàng rào | — | (50,31 / −6,78) |
+
+**Frame 9 cho Kiên.** Cả 22 hộp ở frame 7 và cả 22 hộp ở frame 8 có lớp và toàn bộ tọa độ giống hệt frame 9 trong `p1/2.json`. Frame 6 cũng trùng 9 hộp. Hộp Cyclist (29,88 / 4,11) chứa 35 điểm thân trên PCD frame 0 và 0 điểm ở frame 9. Tại (20,18 / 4,07) ở frame 9 có 188 điểm. Hộp xe (41,06 / 3,24) cũng giảm từ 77 điểm xuống 0. Đề nghị kiểm tra thứ tự xuất và đối chiếu bảng trên trước khi ghép. Chưa xác định nguyên nhân lặp.
+
+**ID 10 qua đoạn bị che.** Người áo sáng đi riêng ở vỉa hè phải có cụm điểm gần (21,91 / −9,06) ở frame 8 và hộp ở (22,32 / −9,15) tại frame 10. Ở frame 9, hộp ước lượng tại (22,08 / −9,11) chỉ chứa 3 điểm, dưới ngưỡng 10 điểm để gán hộp P1. Mình chỉ thêm mốc này ở P2 để nối quỹ đạo qua đoạn bị che, bật `occluded` và đặt `uncertain = có`. Bản xuất lưu `occlusion = 2` ở mốc này. Đây là trường hợp cần rà khi ghép vì [hướng dẫn](../../GUIDELINE.md) mô tả thuộc tính đó cho vật còn hiện ít nhất 10 điểm. ID 6 chỉ có ở frame 9 trong khúc nên giữ Shape đơn.
+
+**Frame 15 cho Điệp.** Dùng lại **10, 12, 14, 15, 16, 17, 18, 20, 21, 22, 25, 26**. Số lớn nhất đến hết frame 15 là **26**. Mười Track có sẵn tại frame 15 của Điệp đều ghép được theo tâm. Thứ tự 11 Track trong `p1/4.json` tương ứng **12, 15, 20, 14, 27, 16, 17, 18, 22, 21, 10**, gồm cả Car mới ở frame 18. Nếu phát hiện thêm vật mới, số tiếp theo còn trống trong sổ là **28**.
+
+- ID 14 giữ Van, dài 5,80 m và `uncertain = có` vì ảnh chủ yếu cho thấy đuôi xe. Bản Điệp kết thúc ở 16 dù ảnh còn thấy xe đến 24. ID 25–26 mới có hộp đến 15 trong tệp nộp. Khi bổ sung các hộp đủ điều kiện sau 15, dùng lại hai số này. ID 10 cần rà thêm mép ảnh frame 16.
+- Hướng của 16–18 khoảng 177,6°, gần hướng dịch chuyển trung bình 175° từ frame 9 đến 13. ID 20 rộng 1,78 m, gần mức 1,84 m khi xe lộ rõ ở frame 24. Giữ cùng ID khi xe bị che trong khoảng 17–20.
+
+## 5. Kiểm chứng và tự đánh giá
+
+Ở task 59, mình kiểm tra 96 lượt hộp trước khi điền ID. Task **P2 số 60, job 59** dùng dữ liệu ghép P1, giữ 240 Shape của nhóm ngoài khúc 9–15. Trong khúc, mình thay phần gối 9 bằng các hộp đã đối chiếu trên ảnh và PCD của Khanh. CVAT hiển thị tổng cộng 241 Shape và 17 Track trên 25 frame, tương ứng 337 lượt hộp. Chỉ 97 lượt trong khúc STT 3 cần có ID.
+
+Sau khi duyệt frame 9–15 với **Color by Instance** và xuất **Backup Task**, mình đối chiếu lại đủ 97/97 lượt theo frame, lớp, tâm, góc, kích thước, ID và thuộc tính. Không có ID trùng trong cùng frame. Khi thử gán ID 25 cho cả hai người ở xa trên bản sao trong bộ nhớ, công cụ ghép phát hiện lỗi trùng ID. Mỗi Track giữ nguyên kích thước và có keyframe tại từng frame hiện diện. Có 2 mốc Outside ở frame 13, 3 ở frame 14 và 12 ở frame 16. Mốc 16 chỉ giới hạn khúc cá nhân. Những vật còn hiện ở khúc Điệp tiếp tục dùng cùng ID. Hai bản P2 lưu nguyên cùng một `annotations.json` của lần xuất đầu.
+
+Điểm quan trọng nhất khi nối Track là xác định đúng vật qua ảnh liên tiếp. Chỉ so tâm gần nhất sẽ bỏ sót Cyclist ở frame 9, còn đếm mọi mục trong thanh Objects sẽ tính cả mốc Outside. Phần cần kiểm tiếp ở cấp nhóm là đối chiếu [sổ ID](../../SO_ID.csv) với `nop_bai/p2/nhom.json` sau khi các chủ khúc hoàn tất phần P2.
